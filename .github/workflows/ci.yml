@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests:
+    # GitHub-hosted runners are x86_64/Linux and have no Apple Silicon or
+    # Metal, so mlx / mlx-lm cannot install or run here. This job runs
+    # only the mlx-free subset: data formatting, config validation, and
+    # scoring-logic unit tests, all against fixtures -- no real model, no
+    # network calls. The actual SFT and DPO training runs, and the tests
+    # that load real checkpoints, were run locally on an M1 Mac; see
+    # README "Development" and the committed logs/adapters/results for
+    # that evidence.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: install CI dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: run unit tests
+        run: python -m pytest tests/unit -v
+
+      - name: confirm mlx-dependent tests are correctly skipped here
+        run: |
+          python -m pytest tests/integration tests/e2e -v -rs 2>&1 | tee /tmp/skip_output.txt
+          if grep -q "SKIPPED" /tmp/skip_output.txt; then
+            echo "integration/e2e tests skipped as expected (no mlx on this runner)"
+          else
+            echo "expected integration/e2e tests to be skipped without mlx installed" >&2
+            exit 1
+          fi
