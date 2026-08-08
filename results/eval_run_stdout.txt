@@ -1,0 +1,42 @@
+held-out test pairs: 40
+
+=== evaluating SFT-only checkpoint ===
+SFT-only preference accuracy: 0.925
+
+=== evaluating SFT+DPO checkpoint ===
+SFT+DPO preference accuracy: 1.000
+
+=== beta ablation: beta=0.01 (subprocess) ===
+Python(60987) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+iter 1/30 loss=0.6902 reward_acc=0.500 margin=0.0060 chosen_r=-0.0057 rejected_r=-0.0117 elapsed=3.6s
+iter 10/30 loss=0.0004 reward_acc=1.000 margin=15.0021 chosen_r=-10.3147 rejected_r=-25.3168 elapsed=17.8s
+iter 20/30 loss=0.0010 reward_acc=1.000 margin=8.1354 chosen_r=-0.1817 rejected_r=-8.3171 elapsed=32.7s
+iter 30/30 loss=0.5059 reward_acc=0.500 margin=0.9523 chosen_r=-7.3849 rejected_r=-8.3372 elapsed=69.5s
+  [val @ iter 30] loss=0.5559 reward_acc=0.688
+PREFTUNE_ABLATION_RESULT={"beta": 0.01, "iters": 30, "final_train_reward_accuracy": 0.5, "final_train_reward_margin": 0.9523165225982666, "held_out_test_accuracy": 0.975, "held_out_test_mean_margin": 700.0616943359375}
+
+beta=0.01 -> held-out test accuracy=0.975
+
+=== beta ablation: beta=0.1 (subprocess) ===
+Python(61186) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+iter 1/30 loss=0.6650 reward_acc=0.500 margin=0.0595 chosen_r=-0.0570 rejected_r=-0.1165 elapsed=1.5s
+iter 10/30 loss=0.0001 reward_acc=1.000 margin=15.2223 chosen_r=-2.4575 rejected_r=-17.6797 elapsed=24.2s
+iter 20/30 loss=0.0001 reward_acc=1.000 margin=21.7448 chosen_r=-1.1893 rejected_r=-22.9341 elapsed=41.0s
+iter 30/30 loss=0.1402 reward_acc=1.000 margin=2.0275 chosen_r=-8.9038 rejected_r=-10.9313 elapsed=57.0s
+  [val @ iter 30] loss=0.0405 reward_acc=1.000
+PREFTUNE_ABLATION_RESULT={"beta": 0.1, "iters": 30, "final_train_reward_accuracy": 1.0, "final_train_reward_margin": 2.0274553298950195, "held_out_test_accuracy": 0.775, "held_out_test_mean_margin": 227.09515895843506}
+
+beta=0.1 -> held-out test accuracy=0.775
+
+=== beta ablation: beta=0.5 (subprocess) ===
+Python(61527) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+iter 1/30 loss=0.5833 reward_acc=0.500 margin=0.2976 chosen_r=-0.2851 rejected_r=-0.5827 elapsed=2.6s
+iter 10/30 loss=0.0000 reward_acc=1.000 margin=26.7519 chosen_r=-4.5054 rejected_r=-31.2573 elapsed=51.3s
+iter 20/30 loss=nan reward_acc=0.000 margin=nan chosen_r=nan rejected_r=nan elapsed=67.8s
+iter 30/30 loss=nan reward_acc=0.000 margin=nan chosen_r=nan rejected_r=nan elapsed=83.9s
+  [val @ iter 30] loss=nan reward_acc=0.000
+PREFTUNE_ABLATION_RESULT={"beta": 0.5, "iters": 30, "final_train_reward_accuracy": 0.0, "final_train_reward_margin": NaN, "held_out_test_accuracy": 0.0, "held_out_test_mean_margin": NaN}
+
+beta=0.5 -> held-out test accuracy=0.000
+
+wrote results/report.json

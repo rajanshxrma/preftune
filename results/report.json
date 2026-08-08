@@ -1,0 +1,62 @@
+{
+  "base_model": "models/sft_fused",
+  "beta_ablation": [
+    {
+      "beta": 0.01,
+      "final_train_reward_accuracy": 0.5,
+      "final_train_reward_margin": 0.9523165225982666,
+      "held_out_test_accuracy": 0.975,
+      "held_out_test_mean_margin": 700.0616943359375,
+      "iters": 30
+    },
+    {
+      "beta": 0.1,
+      "final_train_reward_accuracy": 1.0,
+      "final_train_reward_margin": 2.0274553298950195,
+      "held_out_test_accuracy": 0.775,
+      "held_out_test_mean_margin": 227.09515895843506,
+      "iters": 30
+    },
+    {
+      "beta": 0.5,
+      "final_train_reward_accuracy": 0.0,
+      "final_train_reward_margin": null,
+      "held_out_test_accuracy": 0.0,
+      "held_out_test_mean_margin": null,
+      "iters": 30
+    }
+  ],
+  "delta": {
+    "mean_directness": 0.0,
+    "mean_logp_margin": 274.66432704925535,
+    "preference_accuracy": 0.07499999999999996
+  },
+  "generated_at_unix": 1786194454.2730129,
+  "held_out_test_set": "data/dpo/test.jsonl",
+  "n_test_pairs": 40,
+  "sft_dpo": {
+    "mean_directness": 1.0,
+    "mean_logp_margin": 370.6287784576416,
+    "preference_accuracy": 1.0,
+    "sample_completions": [
+      "- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n- questions\n-",
+      "intergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\nintergress\ninter",
+      "- questions about things that could\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about things that\n- questions about",
+      "- question: question\n- type: question\n- needed question\n- audience\n- audience\n- - question\n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+      "Question in headen\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something might about\n- questions that something"
+    ]
+  },
+  "sft_only": {
+    "mean_directness": 1.0,
+    "mean_logp_margin": 95.96445140838622,
+    "preference_accuracy": 0.925,
+    "sample_completions": [
+      "The hypothesis is a statement that speaks of the normative behavior of people getting together. The update provides additional contexts that might weaken the normative behavior. The supporting context is a anniversary. The strengthener will be used since the update weakens the normative behavior.  The solution is strengthener.  The provided solution is not a supporting context. The provided solution is a supporting context.  The provided solution is not a undermining context. The provided solution is an undermining context.  The provided solution",
+      "Incomplete dominance is a phenotype that results in a phenotype with a range of frequencies. In other words, they are both possible.  The phenotype that results in a case of incomplete dominance is called an intermediate phenotype.  The other options are not correct because:  - Short phenotype: This is not a phenotype, but rather a phenotype.\n- Backward phenotype: This is not a phenotype, but rather a phenotype.\n- Long phenotype: This is not a phenotype, but rather a phenotype.\n- Intermediate",
+      "-- very happy\n\nAs a result, Addison would feel happy as a result of getting a good grade in class and exam. She worked hard and got the grade she was looking for, and completed the exam. She knew she was capable of succeeding and was proud of herself. In contrast, she would not be envious of others because she did well and was not comparing herself to others. She would be satisfied and happy as a result. \u6291\u3048\n! The answer is: -- very happy",
+      "The customer was dissatisfied with the book, expressing feelings of not being satisfied with the historical flavor and not being able to engage with the storyline. The customer who was looking for another Name of the Rose could not enjoy the book, and they were frustrated with the historical flavor and the storyline.  The customer who felt like they were reading Danielle Steele with \"some hangings thrown in for historical flavor\" was disappointed with the book.  The customer who could not enjoy the historical flavor and the storyline was",
+      "You will be differentiated into two categories: (i) performing two parts of the task and (ii) performing one part of the task. In the case of (i), you need to translate the entire sentence. In the case of (ii), you only need to translate the first part of the sentence. andest\n!usted\nYou are more than welcome.andest\n!usted\nYou will be differentiated into two categories: (i) performing two parts of the task and (ii)"
+    ]
+  },
+  "wall_clock_seconds": 642.7548711299896
+}

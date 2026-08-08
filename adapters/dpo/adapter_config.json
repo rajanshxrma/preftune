@@ -1,0 +1,9 @@
+{
+  "fine_tune_type": "lora",
+  "lora_parameters": {
+    "dropout": 0.0,
+    "rank": 8,
+    "scale": 20.0
+  },
+  "num_layers": 8
+}

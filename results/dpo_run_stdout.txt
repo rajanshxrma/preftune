@@ -1,0 +1,27 @@
+loaded DPO config: {'base_model': 'models/sft_fused', 'sft_adapter_path': 'adapters/sft', 'data_dir': 'data/dpo', 'seed': 42, 'num_layers': 8, 'lora_parameters': {'rank': 8, 'dropout': 0.0, 'scale': 20.0}, 'batch_size': 2, 'iters': 160, 'learning_rate': 5e-05, 'beta': 0.1, 'max_seq_length': 256, 'steps_per_report': 10, 'steps_per_eval': 40, 'val_batches': 8, 'adapter_path': 'adapters/dpo'}
+loading reference model (frozen) from models/sft_fused
+loading policy model from models/sft_fused and applying fresh LoRA
+train pairs: 200, valid pairs: 30
+iter 1/160 loss=0.6650 reward_acc=0.500 margin=0.0595 chosen_r=-0.0570 rejected_r=-0.1165 elapsed=10.5s
+iter 10/160 loss=0.0015 reward_acc=1.000 margin=10.9881 chosen_r=-2.4656 rejected_r=-13.4537 elapsed=36.1s
+iter 20/160 loss=0.0000 reward_acc=1.000 margin=22.7991 chosen_r=-0.6186 rejected_r=-23.4177 elapsed=51.1s
+iter 30/160 loss=0.0175 reward_acc=1.000 margin=4.0358 chosen_r=-5.7669 rejected_r=-9.8027 elapsed=68.2s
+iter 40/160 loss=0.0000 reward_acc=1.000 margin=20.0792 chosen_r=-0.8507 rejected_r=-20.9300 elapsed=90.5s
+  [val @ iter 40] loss=0.1494 reward_acc=0.938
+iter 50/160 loss=0.0000 reward_acc=1.000 margin=35.6649 chosen_r=-3.2777 rejected_r=-38.9426 elapsed=119.9s
+iter 60/160 loss=0.0000 reward_acc=1.000 margin=22.9940 chosen_r=-5.6002 rejected_r=-28.5943 elapsed=136.9s
+iter 70/160 loss=0.0000 reward_acc=1.000 margin=21.0782 chosen_r=-23.9600 rejected_r=-45.0382 elapsed=167.5s
+iter 80/160 loss=0.0000 reward_acc=1.000 margin=16.5736 chosen_r=-6.3304 rejected_r=-22.9041 elapsed=183.5s
+  [val @ iter 80] loss=0.4360 reward_acc=0.875
+iter 90/160 loss=0.0000 reward_acc=1.000 margin=46.5103 chosen_r=-3.8510 rejected_r=-50.3614 elapsed=215.4s
+iter 100/160 loss=0.0000 reward_acc=1.000 margin=19.5131 chosen_r=-12.0924 rejected_r=-31.6055 elapsed=231.4s
+iter 110/160 loss=0.0000 reward_acc=1.000 margin=23.9571 chosen_r=-10.6378 rejected_r=-34.5949 elapsed=249.0s
+iter 120/160 loss=0.0000 reward_acc=1.000 margin=17.5238 chosen_r=-3.1440 rejected_r=-20.6678 elapsed=280.6s
+  [val @ iter 120] loss=0.3464 reward_acc=0.938
+iter 130/160 loss=0.0000 reward_acc=1.000 margin=46.4417 chosen_r=-3.3090 rejected_r=-49.7508 elapsed=303.8s
+iter 140/160 loss=0.0000 reward_acc=1.000 margin=32.3845 chosen_r=-1.5265 rejected_r=-33.9110 elapsed=320.7s
+iter 150/160 loss=0.0001 reward_acc=1.000 margin=23.1117 chosen_r=-12.2022 rejected_r=-35.3139 elapsed=338.0s
+iter 160/160 loss=0.0001 reward_acc=1.000 margin=25.3577 chosen_r=-2.3550 rejected_r=-27.7127 elapsed=355.9s
+  [val @ iter 160] loss=0.3511 reward_acc=0.938
+saved DPO adapter to adapters/dpo
+final reward accuracy (train, last logged step): 1.000
