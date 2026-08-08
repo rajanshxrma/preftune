@@ -1,0 +1,5 @@
+# Minimal deps for the CI subset of tests (tests/unit only), which is
+# everything that doesn't need mlx/Metal. Deliberately excludes mlx,
+# mlx-lm, and datasets -- see README "Development" for why.
+pyyaml>=6.0
+pytest>=7.4.0

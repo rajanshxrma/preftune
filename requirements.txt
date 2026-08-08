@@ -1,0 +1,12 @@
+# Core pipeline (data prep, SFT via mlx_lm.lora, custom DPO trainer, eval).
+# mlx / mlx-lm only install and run on Apple Silicon (Metal) -- CI runs
+# only the subset of tests that don't import them (see tests/unit and the
+# CI workflow).
+mlx
+mlx-lm>=0.31.0
+datasets>=2.19.0
+numpy
+pyyaml
+
+# tests
+pytest>=7.4.0

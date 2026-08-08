@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# large / regenerable model artifacts -- not committed, see README
+# Quickstart for how to regenerate them from the committed adapters.
+models/
+*.safetensors.bak
+
+# huggingface cache if it ever ends up local to the repo
+.cache/
