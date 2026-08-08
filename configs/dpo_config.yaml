@@ -1,0 +1,41 @@
+# DPO LoRA config for PrefTune, stage 2 (preference optimization).
+#
+# The policy model starts from the *fused* SFT checkpoint (base weights +
+# stage-1 LoRA merged in, produced by `mlx_lm.fuse`; see README Quickstart)
+# and gets a fresh, independently-trained LoRA applied on top. The
+# reference model in the DPO loss is the same fused SFT checkpoint,
+# frozen. This matches standard DPO practice: the reference policy is the
+# SFT model, and DPO trains a delta away from it using preference pairs.
+
+base_model: "models/sft_fused"
+sft_adapter_path: "adapters/sft"   # kept for provenance/reporting only
+data_dir: "data/dpo"
+
+seed: 42
+
+# models/sft_fused has the same 24-layer Qwen2.5-0.5B architecture.
+num_layers: 8
+
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 20.0
+
+# batch_size / max_seq_length were cut down from an initial 4 / 512 after
+# a real run at those settings exhausted this machine's 16GB unified
+# memory (Qwen2.5-0.5B's 151,936-token vocab makes the logits/log-softmax
+# tensors in the DPO loss unexpectedly large -- see README Limitations)
+# and drove the Mac into swap thrashing badly enough to kill and restart
+# the run. 2 / 256 plus the eager-reference-eval fix in
+# preftune.dpo.compute_ref_logps fit comfortably instead.
+batch_size: 2
+iters: 160
+learning_rate: 5.0e-5
+beta: 0.1
+
+max_seq_length: 256
+steps_per_report: 10
+steps_per_eval: 40
+val_batches: 8
+
+adapter_path: "adapters/dpo"

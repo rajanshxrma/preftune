@@ -1,0 +1,41 @@
+# SFT LoRA config for PrefTune, stage 1 (instruction-following SFT).
+#
+# Base model: mlx-community/Qwen2.5-0.5B-bf16 (the *base*, not -Instruct,
+# checkpoint -- so that SFT is actually the thing teaching the model to
+# follow chat-formatted instructions, rather than a no-op on a model that
+# already does that).
+
+model: "mlx-community/Qwen2.5-0.5B-bf16"
+
+train: true
+fine_tune_type: lora
+
+optimizer: adamw
+
+data: "data/sft"
+
+seed: 42
+
+# Qwen2.5-0.5B has 24 transformer layers; adapt the last 8.
+num_layers: 8
+
+lora_parameters:
+  rank: 8
+  dropout: 0.05
+  scale: 20.0
+
+batch_size: 4
+iters: 400
+val_batches: 15
+learning_rate: 1e-4
+
+steps_per_report: 20
+steps_per_eval: 100
+save_every: 400
+
+max_seq_length: 512
+grad_accumulation_steps: 1
+
+mask_prompt: true
+
+adapter_path: "adapters/sft"
