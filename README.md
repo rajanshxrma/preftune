@@ -119,4 +119,6 @@ locally cached base model and the
 [generation test](tests/e2e/test_generate_compare.py) uses the fused model and DPO
 adapter. The latter checks for nonempty, different outputs.
 
+If you found this useful, consider starring the repo. It helps other people find it.
+
 [MIT license](LICENSE)
